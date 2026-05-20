@@ -1,102 +1,75 @@
-# Python Homework Template
+# Homework: AVL trees and Heaps
 
-A clean and well-configured Python project template for homework assignments. This template includes automatic code formatting, linting, and a virtual environment setup.
+This repository contains solutions for three homework tasks:
 
-## Features
+- `task_1.py` — find the minimum value in an AVL tree (uses `avl_tree.build_avl_tree`).
+- `task_2.py` — compute the sum of all values in an AVL tree.
+- `task_3.py` — find the minimum total cost to connect cables using a min-heap (greedy approach).
+- `avl_tree.py` — a small AVL implementation and a visualization helper using `networkx` + `matplotlib`.
 
-- 🎨 **Black** code formatter (auto-format on save)
-- 🔍 **Pylint** for code quality checks
-- 📦 Virtual environment support
-- ⚙️ Pre-configured VS Code settings
-- 📝 Clean project structure
+## Files and purpose
 
-## Initial Setup
+- `avl_tree.py`: AVL node, `insert`, `build_avl_tree` and `visualize_tree(root)` for plotting.
+- `task_1.py`: exports `find_min_avl(root: Optional[AVLNode]) -> int` and includes a short demo in `main()`.
+- `task_2.py`: exports `sum_avl_values(root: Optional[AVLNode]) -> int` and includes a short demo in `main()`.
+- `task_3.py`: exports `min_connection_cost(cables: Iterable[int]) -> int` and includes a demo list.
 
-### ⚠️ Important: Use cmd or PowerShell on Windows (NOT bash)
+## Quick start
 
-If you're on Windows, open **cmd** or **PowerShell** terminal (not Git Bash), as bash often doesn't have access to Python/pip.
+On Windows prefer the Python launcher `py` to create the venv and run scripts.
 
-### 1. Create Virtual Environment
+1. Create a virtual environment:
 
 ```cmd
-python -m venv .venv
+py -3 -m venv .venv
 ```
 
-### 2. Activate Virtual Environment
+2. Activate it (choose the command matching your shell):
 
-**Windows (cmd or PowerShell):**
+cmd.exe:
 
 ```cmd
 .venv\Scripts\activate
 ```
 
-**Mac/Linux:**
+PowerShell (if blocked, allow for the process):
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+Git Bash:
+
+```bash
+source .venv/Scripts/activate
+```
+
+macOS / Linux / WSL:
 
 ```bash
 source .venv/bin/activate
 ```
 
-✅ **Success indicator:** You should see `(.venv)` at the beginning of your terminal prompt after activation.
+3. Install dependencies:
 
-### 3. Install Dependencies
-
-```cmd
+```bash
 pip install -r requirements.txt
 ```
 
-## Usage
+## Run demos
 
-### Working on Assignments
+After activation you can run the demo scripts directly:
 
-1. Open this project in VS Code
-2. Ensure your virtual environment is activated
-3. Create task files for your homework:
-    - `task_1.py`
-    - `task_2.py`
-    - `task_3.py`
-    - etc.
-
-### Auto-Formatting
-
-Code formatting is configured to run automatically on save:
-
-- Uses **Black** formatter
-- Max line length: 88 characters
-- Tab size: 4 spaces
-
-Simply write your code and save the file - it will be formatted automatically!
-
-### Code Quality
-
-Pylint is configured to check your code quality. VS Code will show warnings and suggestions as you code.
-
-## Project Structure
-
-```
-simple-py-hw-template/
-├── .venv/              # Virtual environment (not tracked in git)
-├── .vscode/
-│   └── settings.json   # VS Code configuration
-├── .gitignore          # Git ignore rules
-├── .pylintrc           # Pylint configuration
-├── requirements.txt    # Python dependencies
-├── README.md           # This file
-└── task_*.py          # Your homework files
+```cmd
+py -3 task_1.py    # prints AVL minimum
+py -3 task_2.py    # prints AVL sum
+py -3 task_3.py    # prints minimum connection cost
+py -3 avl_tree.py  # opens a matplotlib window with the tree visualization
 ```
 
 ## Notes
 
-- The `.venv/` directory is included in `.gitignore` and will not be committed to git
-- Always activate your virtual environment before working on assignments
-- All dependencies are installed locally in the virtual environment
-  (or `black task_1.py` for specific file)
-
-## Tips
-
-- Run `pip list` to see installed packages
-- Run `black .` to manually format all Python files
-- Run `pylint task_1.py` to manually check a specific file
-
----
-
-Happy coding! 🚀
+- The visualization requires `matplotlib` and `networkx` (listed in `requirements.txt`).
+- The `task_*.py` files are intentionally small: they implement only the functions requested by the assignment and include tiny demos.
+- If you prefer no GUI, skip installing `matplotlib`/`networkx` — `task_1.py`, `task_2.py` and `task_3.py` will still work.
